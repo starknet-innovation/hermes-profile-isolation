@@ -1,11 +1,12 @@
 """An assistant neither reads nor sends a file of another one, nor gives another one orders.
 
-Its terminal and files are in its own container, but Hermes's own tools and the sending of attachments
-work on the computer itself, where Hermes trusts every profile's media folder. This blocks a tool call,
-and takes an attachment out of an answer, when it names a path under Hermes's home that is not the
-assistant's own. Hermes also lets a scheduled job write to any other assistant as if a person had
-(deliver: bot-chat:NAME), the admin's included: that is blocked too. The admin's assistant works on the
-computer and is left alone.
+WORKAROUND: its terminal and files are in its own container, but Hermes's own tools and the sending of
+attachments work on the computer itself, where Hermes trusts every profile's media folder, also with
+gateway.strict (v1.0.3). This blocks a tool call, and takes an attachment out of an answer, when it
+names a path under Hermes's home that is not the assistant's own. Hermes also lets a scheduled job
+write to any other assistant as if a person had (`delivers` below): that is blocked too. The admin's
+assistant works on the computer and is left alone. Remove when: Hermes makes each profile's media
+roots its own.
 """
 import os
 from pathlib import Path
@@ -43,6 +44,11 @@ def strings(value):
             yield from strings(part)
 
 
+# WORKAROUND: Hermes's scheduling tool takes `deliver: bot-chat:PROFILE` (and `room:`) for any profile of
+# the computer, the admin's included, and hands the result over as a person's message, with no setting
+# against it (v1.0.3, 2026-12-17): anybody served could give the admin's assistant orders. At each
+# upgrade, look for new targets in the description of cronjob_manage. Remove when: Hermes confines these
+# targets to the profile's own chat, or has a setting for it.
 def delivers(value):
     """Whether a call names another assistant's chat as the place for a job's result."""
     if isinstance(value, dict):
