@@ -46,7 +46,7 @@ class Rule(unittest.TestCase):
         for path in others:
             with self.subTest(path):
                 self.assertEqual(self.other.tool_call('vision_analyze', {'a': [{'b': f'see {path} now'}]})['action'], 'block')
-                for tag in (f'MEDIA:{path}', f'MEDIA: "{path}"', f'`MEDIA:{path}`'):
+                for tag in (f'MEDIA:{path}', f'MEDIA: "{path}"', f'`MEDIA:{path}`', f'media:{path}', f'Media: "{path}"'):
                     self.assertNotIn('b.jpg', self.other.answer(f'Here\n{tag}') if 'b.jpg' in path else '')
                     self.assertNotIn(path, self.other.answer(f'Here\n{tag}'))
         with mock.patch.dict(os.environ, HOME=str(Path(self.ROOT_HOME).parent)):

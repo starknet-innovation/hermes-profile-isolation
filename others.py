@@ -17,7 +17,8 @@ from hermes_constants import get_default_hermes_root, get_hermes_home
 REFUSED = 'That file belongs to somebody else on this computer. Only your own files can be read or sent.'
 OTHER_CHAT = 'A scheduled job writes only to its own chat: leave deliver and failure_deliver out.'
 TARGET = re.compile(r'(?:bot-chat|room)\s*:', re.I)
-ATTACHMENT = re.compile(r'MEDIA:\s*(?:"([^"\n]+)"|\'([^\'\n]+)\'|`([^`\n]+)`|(\S+))')
+# In any case, as Hermes reads the tag (MEDIA_TAG_CLEANUP_RE).
+ATTACHMENT = re.compile(r'MEDIA:\s*(?:"([^"\n]+)"|\'([^\'\n]+)\'|`([^`\n]+)`|(\S+))', re.I)
 
 
 def foreign(text):
